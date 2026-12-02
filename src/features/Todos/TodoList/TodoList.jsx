@@ -1,26 +1,35 @@
-import TodoListItem from "./TodoListItem";
+
+import { useMemo } from 'react';
+import TodoListItem from './TodoListItem';
 
 // TodoList component is responsible for displaying all todos
 function TodoList({
-   todoList,
-   onCompleteTodo,
-   onUpdateTodo,
-   }) 
-   {
+  todoList,
+  onCompleteTodo,
+  onUpdateTodo,
+  dataVersion,
+}) {
+  const filteredTodoList = useMemo(() => {
+    return {
+      version: dataVersion,
+      todos: todoList.filter((todo) => !todo.isCompleted),
+    };
+  }, [todoList, dataVersion]);
+
   return (
-  
     <ul>
-        {todoList.map(todo => (
-          <TodoListItem
+      {filteredTodoList.todos.map((todo) => (
+        <TodoListItem
           key={todo.id}
-           todo={todo}
-           onCompleteTodo={onCompleteTodo}
-           onUpdateTodo={onUpdateTodo}
-            />
-        ))}
-      </ul>
+          todo={todo}
+          onCompleteTodo={onCompleteTodo}
+          onUpdateTodo={onUpdateTodo}
+        />
+      ))}
+    </ul>
   );
 }
 
-// Export component so App.jsx can use it
 export default TodoList;
+
+
